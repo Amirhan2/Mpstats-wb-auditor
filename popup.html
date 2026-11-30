@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>MPStats Exporter</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="dot" id="statusDot" title="Связь со страницей MPStats"></span>
+        <div>
+          <h1>MPStats Exporter <span class="ver">&amp; Auditor</span></h1>
+          <p class="sub" id="liveNote">проверяю связь со страницей…</p>
+        </div>
+      </div>
+      <button class="ghost" id="btnReload" title="Обновить данные">⟳</button>
+    </header>
+
+    <section class="card">
+      <div class="kv"><span>Селлер</span><b id="sellerPath">—</b></div>
+      <div class="kv"><span>Период</span><b id="period">—</b></div>
+      <div class="kv">
+        <span>Товаров собрано</span>
+        <b><span id="rowCount">0</span><span class="muted" id="totalHint"></span></b>
+      </div>
+      <div class="bar"><i id="fill"></i></div>
+      <p class="hint" id="progressHint"></p>
+    </section>
+
+    <details class="card" id="previewCard">
+      <summary>Собранные товары</summary>
+      <div class="table-wrap"><table id="preview"></table></div>
+    </details>
+
+    <details class="card" id="keysCard">
+      <summary>Поля MPStats в выгрузке <span class="muted" id="keysCount"></span></summary>
+      <p class="hint">Пригодится, если MPStats переименует колонки и разделы отчёта опустеют: сверяется с F12 → Network.</p>
+      <div class="keys" id="keys"></div>
+    </details>
+
+    <div class="warns" id="warns"></div>
+
+    <div class="actions">
+      <button class="primary" id="btnCsv">Скачать CSV (Excel)</button>
+      <button class="primary" id="btnPrint">Открыть отчёт (PDF / печать)</button>
+      <button id="btnReport">Скачать отчёт аудита (Markdown)</button>
+      <button class="danger" id="btnClear">Очистить кэш</button>
+    </div>
+
+    <p class="audit-note" id="auditReady">—</p>
+
+    <details class="card" id="advCard">
+      <summary>Настройки выгрузки</summary>
+      <div class="opts">
+        <label class="opt">
+          <span>Разделитель колонок</span>
+          <select id="optDelim">
+            <option value=";" selected>;&nbsp; (Ru Excel)</option>
+            <option value=",">,&nbsp; (En Excel / Sheets)</option>
+            <option value="\t">Tab&nbsp; (универсально)</option>
+          </select>
+        </label>
+        <label class="opt">
+          <span>Десятичный разделитель</span>
+          <select id="optDecimal">
+            <option value="," selected>запятая&nbsp; (Ru)</option>
+            <option value=".">точка</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="optFlatten" checked /> <span>Вложенные поля — отдельными колонками</span></label>
+        <label class="check"><input type="checkbox" id="optSessionCols" checked /> <span>Добавить колонки с селлером и периодом</span></label>
+      </div>
+      <button id="btnJson">Скачать снимок данных (JSON)</button>
+      <p class="hint">Снимок схемы: пара товаров и все найденные поля. Нужен, чтобы разобрать, почему отчёт пустеет.</p>
+      <p class="hint" id="auditTech"></p>
+    </details>
+
+    <div class="archive" id="archive"></div>
+
+    <script src="audit.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

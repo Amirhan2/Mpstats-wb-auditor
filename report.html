@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Экспресс-аудит WB · MPStats</title>
+    <link rel="stylesheet" href="report.css" />
+  </head>
+  <body>
+    <div class="toolbar no-print">
+      <div class="tb-left">
+        <span class="tb-title">Отчёт собран — готов к печати</span>
+        <span class="tb-hint" id="hint">загрузка…</span>
+      </div>
+      <div class="tb-right">
+        <button class="btn" id="btnPrint" type="button">Сохранить в PDF</button>
+        <button class="btn ghost" id="btnClose" type="button">Закрыть вкладку</button>
+      </div>
+    </div>
+
+    <main class="sheet" id="report">
+      <p class="loading">Загрузка отчёта…</p>
+    </main>
+
+    <script src="audit.js"></script>
+    <script src="report.js"></script>
+  </body>
+</html>

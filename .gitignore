@@ -1,0 +1,29 @@
+# Данные селлеров и выгрузки — не должны попадать в репозиторий
+*.csv
+*.pdf
+sample*.json
+mpstats_sample_*.json
+mpstats_items_*.csv
+mpstats_audit_*.md
+audit-report*.md
+audit-report*.html
+
+# Логи и временные файлы
+*.log
+*.tmp
+*.bak
+tmp/
+temp/
+~$*
+
+# ОС и редакторы
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Node (на случай локальных скриптов проверки)
+node_modules/
+package-lock.json

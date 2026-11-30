@@ -1,0 +1,257 @@
+/* report.css — печатная тема отчёта (светлая, A4). Экран и @media print. */
+
+:root {
+  --ink: #16202b;
+  --ink-soft: #5b6875;
+  --line: #d9e0e8;
+  --line-strong: #b9c4d0;
+  --accent: #0f766e;
+  --bg: #eef1f5;
+  --crit: #b42318;
+  --crit-bg: #fdecea;
+  --warn: #b15c00;
+  --warn-bg: #fdf3e2;
+  --info: #1f5f8b;
+  --info-bg: #eaf2f8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0 0 40px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.5 "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 20px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 1px 4px rgba(20, 32, 43, 0.08);
+}
+
+.tb-left { display: flex; flex-direction: column; }
+.tb-title { font-weight: 600; }
+.tb-hint { color: var(--ink-soft); font-size: 12px; }
+.tb-right { display: flex; gap: 8px; }
+
+.btn {
+  font: inherit;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: #fff; color: var(--ink-soft); border-color: var(--line-strong); }
+
+.sheet {
+  max-width: 940px;
+  margin: 22px auto;
+  padding: 34px 40px 44px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 6px 24px rgba(20, 32, 43, 0.1);
+}
+
+.loading, .empty { color: var(--ink-soft); }
+.empty b { color: var(--ink); }
+
+/* ------------------------------------------------------------ шапка */
+
+.rp-kicker {
+  margin: 0 0 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.rp-head h1 { margin: 0 0 12px; font-size: 26px; line-height: 1.2; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.chip {
+  display: inline-flex;
+  gap: 6px;
+  align-items: baseline;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #f7f9fb;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.chip b { color: var(--ink); font-weight: 600; }
+.chip code { background: none; padding: 0; }
+
+/* ------------------------------------------------------------ разделы */
+
+.sec { margin-top: 28px; }
+.sec h2 {
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--accent);
+  font-size: 18px;
+}
+.sec h3 { margin: 20px 0 8px; font-size: 14px; }
+
+.callout {
+  margin: 10px 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--line-strong);
+  background: #f7f9fb;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+.callout.dup { border-left-color: var(--warn); background: var(--warn-bg); color: #7a4200; }
+
+code {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 12px;
+  background: #f2f4f7;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+ul.ticks { margin: 8px 0; padding-left: 20px; }
+ul.ticks li { margin: 3px 0; }
+
+/* ------------------------------------------------------------ KPI */
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fbfcfd, #f4f7fa);
+}
+.kpi-label { font-size: 12px; color: var(--ink-soft); }
+.kpi-value { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+.kpi-note { font-size: 11px; color: var(--ink-soft); }
+
+/* ------------------------------------------------------------ таблицы */
+
+table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 13px; }
+thead th {
+  text-align: left;
+  padding: 7px 9px;
+  background: #eef2f6;
+  border-bottom: 1px solid var(--line-strong);
+  font-weight: 600;
+  white-space: nowrap;
+}
+tbody td { padding: 6px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tbody tr:nth-child(even) td { background: #fafbfc; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+tbody td:first-child { font-weight: 600; }
+
+/* ------------------------------------------------------------ риски */
+
+.legend { display: flex; gap: 6px; margin-bottom: 12px; }
+
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.badge.crit { color: var(--crit); background: var(--crit-bg); border: 1px solid #f1c4bd; }
+.badge.warn { color: var(--warn); background: var(--warn-bg); border: 1px solid #f3d9ac; }
+.badge.info { color: var(--info); background: var(--info-bg); border: 1px solid #c3dbea; }
+
+.risks { display: flex; flex-direction: column; gap: 12px; }
+
+.risk {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-left-width: 4px;
+  border-radius: 8px;
+  background: #fff;
+}
+.risk.crit { border-left-color: var(--crit); }
+.risk.warn { border-left-color: var(--warn); }
+.risk.info { border-left-color: var(--info); }
+
+.risk-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.risk-label { margin: 0; font-size: 14px; }
+.risk-count { margin-left: auto; color: var(--ink-soft); font-size: 12px; white-space: nowrap; }
+.risk-worst { margin: 6px 0; font-size: 13px; }
+.risk-items { margin: 6px 0; padding-left: 18px; font-size: 12.5px; }
+.risk-items li { margin: 2px 0; }
+.risk-items .metric { color: var(--ink-soft); }
+.risk-items .more { list-style: none; margin-left: -18px; color: var(--ink-soft); font-style: italic; }
+.risk-action {
+  margin: 8px 0 0;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  font-size: 13px;
+}
+.risk-action .act {
+  display: inline-block;
+  margin-right: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+.rp-foot {
+  margin-top: 26px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 11.5px;
+}
+
+/* ------------------------------------------------------------ печать */
+
+@page { size: A4; margin: 14mm 12mm; }
+
+@media print {
+  body { background: #fff; font-size: 11.5px; padding: 0; }
+  .no-print, .toolbar { display: none !important; }
+  .sheet {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .rp-head h1 { font-size: 20px; }
+  .sec { margin-top: 16px; }
+  .sec h2 { font-size: 15px; break-after: avoid; }
+  .sec h3 { break-after: avoid; }
+  .kpi, .risk, .callout, tbody tr, .rp-foot { break-inside: avoid; }
+  thead { display: table-header-group; }
+  .kpi-value { font-size: 15px; }
+  .chip, .kpi, .risk, .badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
